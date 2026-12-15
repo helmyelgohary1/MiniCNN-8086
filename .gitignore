@@ -1,0 +1,22 @@
+# Build intermediates & logs
+*.OBJ
+*.obj
+*.MAP
+*.map
+*.BAK
+*.bak
+*.LOG
+*.log
+*.TMP
+*.tmp
+*~
+
+# Alternate/utility executables
+MAIN.EXE
+main.exe
+EXPORT.EXE
+export.exe
+
+# Editor / OS clutter
+.DS_Store
+Thumbs.db

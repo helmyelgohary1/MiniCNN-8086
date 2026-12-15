@@ -1,0 +1,45 @@
+{
+    // Project configuration for xsro.masm-tasm VS Code extension
+    "action": {
+        // Keep original project directory mounted on D: so TASM resolves INCLUDE files
+        "copyFileAs": null,
+        "before": [
+            "mount c ${<built-in>/TASM.jsdos}",
+            "mount d ${actionFolder}",
+            "PATH %PATH%;C:\\TASM",
+            "d:",
+            "cd d:\\"
+        ],
+        "run": [
+            "TASM ${file}",
+            "IF NOT ERRORLEVEL 1 TLINK ${filename}",
+            "IF NOT ERRORLEVEL 1 ${filename}"
+        ],
+        "debug": [
+            "TASM /zi ${file}",
+            "IF NOT ERRORLEVEL 1 TLINK /v/3 ${filename}.obj",
+            "copy C:\\TASM\\TDC2.TD TDCONFIG.TD",
+            "IF NOT ERRORLEVEL 1 TD -cTDCONFIG.TD ${filename}.exe"
+        ],
+        "overwrite": [
+            {
+                "when": {
+                    "emulator": "dosbox"
+                },
+                "run": [
+                    "TASM ${file} > ${logfile}",
+                    "type ${logfile}",
+                    "IF NOT ERRORLEVEL 1 TLINK ${filename} >> ${logfile}",
+                    "IF NOT ERRORLEVEL 1 ${filename}"
+                ],
+                "debug": [
+                    "TASM /zi ${file} > ${logfile}",
+                    "type ${logfile}",
+                    "IF NOT ERRORLEVEL 1 TLINK /v/3 ${filename}.obj >> ${logfile}",
+                    "copy C:\\TASM\\TDC2.TD TDCONFIG.TD",
+                    "IF NOT ERRORLEVEL 1 TD -cTDCONFIG.TD ${filename}.exe"
+                ]
+            }
+        ]
+    }
+}
